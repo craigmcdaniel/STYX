@@ -1,4 +1,4 @@
-﻿# STYX
+# STYX
 
 **Execute. Observe. Understand.**
 
@@ -6,7 +6,11 @@ STYX is an independent operational workbench for capability discovery, workflow 
 
 ## Release status
 
-STYX 1.5.5 Preview 1 is undergoing public distribution qualification. Source, artifacts and guided walkthrough materials will be added after independent review. No release is available here yet.
+STYX 1.5.5 Preview 1 is undergoing public distribution qualification. Source and downloadable release artifacts will be added after independent review. No release is available here yet.
+
+## Interactive learning companion
+
+[Start the guided walkthrough](https://styx-155-guided-walkthrough.black-goose-8168.chatgpt.site/#welcome) — nine chapters, eleven exercises, annotated screenshots and a 14-minute learning path. The walkthrough is publicly accessible and simulation-only.
 
 ## Licensing
 
