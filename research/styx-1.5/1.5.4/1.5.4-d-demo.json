@@ -1,0 +1,104 @@
+{
+  "mode": "live",
+  "runId": "0dc0474c-f549-5b83-9a8b-415688dc9623",
+  "planId": "a5e041d8-90e5-5307-87d4-32e5d61ffaf5",
+  "status": "succeeded",
+  "authorizations": [
+    {
+      "attemptId": "773fde58-4b53-5d90-beea-d06c310a95d8",
+      "decision": "allowed"
+    },
+    {
+      "attemptId": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82",
+      "decision": "allowed"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "run_started",
+      "status": "running"
+    },
+    {
+      "sequence": 2,
+      "type": "step_started",
+      "status": "running",
+      "attemptId": "773fde58-4b53-5d90-beea-d06c310a95d8"
+    },
+    {
+      "sequence": 3,
+      "type": "authorization",
+      "status": "allowed",
+      "attemptId": "773fde58-4b53-5d90-beea-d06c310a95d8"
+    },
+    {
+      "sequence": 4,
+      "type": "step_finished",
+      "status": "succeeded",
+      "attemptId": "773fde58-4b53-5d90-beea-d06c310a95d8",
+      "receiptId": "45346396-e771-4bfb-b2fa-03b25108abcc"
+    },
+    {
+      "sequence": 5,
+      "type": "step_started",
+      "status": "running",
+      "attemptId": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82"
+    },
+    {
+      "sequence": 6,
+      "type": "authorization",
+      "status": "allowed",
+      "attemptId": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82"
+    },
+    {
+      "sequence": 7,
+      "type": "step_finished",
+      "status": "succeeded",
+      "attemptId": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82",
+      "receiptId": "78058d94-4cc8-47a0-bbf5-c64456433df4"
+    },
+    {
+      "sequence": 8,
+      "type": "run_finished",
+      "status": "succeeded"
+    }
+  ],
+  "receipts": [
+    {
+      "receiptId": "45346396-e771-4bfb-b2fa-03b25108abcc",
+      "attemptId": "773fde58-4b53-5d90-beea-d06c310a95d8",
+      "journalId": "28b67934-a494-41ca-8b2b-22624327a1d6",
+      "source": "registry",
+      "outcome": "success"
+    },
+    {
+      "receiptId": "78058d94-4cc8-47a0-bbf5-c64456433df4",
+      "attemptId": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82",
+      "journalId": "0fbc299b-a788-4606-abdf-78b432612807",
+      "source": "registry",
+      "outcome": "success"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "2b6c2517-eaa7-49c5-89b6-15ae32272d39",
+      "request_id": "eaabb639-4d4c-4a6b-afa8-dbc1c7254584",
+      "run_id": "0dc0474c-f549-5b83-9a8b-415688dc9623",
+      "attempt_id": "773fde58-4b53-5d90-beea-d06c310a95d8",
+      "provider": "python-example",
+      "tool": "system_status",
+      "state": "confirmed_success",
+      "fenced": 0
+    },
+    {
+      "id": "5fc8d9a4-f139-4501-a99b-c7933f1cd231",
+      "request_id": "b1699b6a-2ff8-4a4d-9eec-1c65011541f8",
+      "run_id": "0dc0474c-f549-5b83-9a8b-415688dc9623",
+      "attempt_id": "1bb748ce-3eec-5a6c-86ab-5a9648a84a82",
+      "provider": "python-example",
+      "tool": "add",
+      "state": "confirmed_success",
+      "fenced": 0
+    }
+  ]
+}

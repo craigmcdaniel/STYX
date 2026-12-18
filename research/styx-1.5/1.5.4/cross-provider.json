@@ -1,0 +1,17 @@
+{
+  "simulation": true,
+  "profiles": {
+    "synthetic-inventory": [
+      "count"
+    ],
+    "synthetic-pricing": [
+      "quote"
+    ]
+  },
+  "inventoryResult": {
+    "count": 3
+  },
+  "expectedQuoteArguments": {
+    "quantity": 3
+  }
+}

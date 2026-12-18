@@ -1,0 +1,112 @@
+{
+  "kind": "synthetic-mapping-example",
+  "schemaVersion": 1,
+  "label": "SIMULATION ONLY",
+  "workflow": {
+    "kind": "workflow",
+    "schemaVersion": 1,
+    "id": "status-sum",
+    "revision": 1,
+    "name": "Status and mapped sum",
+    "steps": [
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "status",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "system_status",
+          "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+        },
+        "bindings": [],
+        "outputType": "string",
+        "outputPointer": "/state",
+        "assertEquals": "Online"
+      },
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "sum",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "add",
+          "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81"
+        },
+        "bindings": [
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "a",
+            "source": "stepResult",
+            "stepId": "status",
+            "pointer": "/payload/a"
+          },
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "b",
+            "source": "literal",
+            "value": 23
+          }
+        ],
+        "condition": {
+          "kind": "condition",
+          "schemaVersion": 1,
+          "stepId": "status",
+          "pointer": "/state",
+          "equals": "Online"
+        },
+        "outputType": "integer",
+        "assertEquals": 42
+      }
+    ]
+  },
+  "syntheticResponses": {
+    "system_status": {
+      "state": "Online",
+      "payload": {
+        "a": 19
+      }
+    },
+    "add": 42
+  },
+  "expectedDispatchArguments": [
+    {
+      "stepId": "status",
+      "arguments": {}
+    },
+    {
+      "stepId": "sum",
+      "arguments": {
+        "a": 19,
+        "b": 23
+      }
+    }
+  ],
+  "changedUpstreamValueExample": {
+    "system_status": {
+      "state": "Online",
+      "payload": {
+        "a": 20
+      }
+    },
+    "sumArguments": {
+      "a": 20,
+      "b": 23
+    },
+    "sumResult": 43,
+    "note": "For this variant, update the sum assertion to 43 or omit it. The invocation arguments remain deterministic."
+  },
+  "limits": {
+    "normalizedUtf8Bytes": 262144,
+    "normalizedJsonNodes": 20000,
+    "normalizedJsonDepth": 64,
+    "textUtf16CodeUnits": 1000000,
+    "persistedPayloadValues": false,
+    "liveProviderExecution": false
+  }
+}

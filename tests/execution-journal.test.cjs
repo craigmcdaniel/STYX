@@ -1,0 +1,33 @@
+﻿'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {createJournal}=require('../bridge/execution-journal.cjs');
+const {createRegistry}=require('../bridge/provider-registry.cjs');
+test('journal is bounded, correlated, copy-safe and idempotent',()=>{
+ const j=createJournal(2);
+ const finish=j.begin('python-example','add');finish('allowed','success');finish('allowed','failed');
+ assert.equal(j.list().length,1);
+ j.begin('python-example','system_status')('allowed','success');
+ j.begin('other','other')('denied','denied');
+ const rows=j.list();assert.equal(rows.length,2);assert.notEqual(rows[0].id,rows[1].id);
+ assert.ok(rows.every(x=>x.durationMs>=0&&Date.parse(x.startedAt)<=Date.parse(x.finishedAt)));
+ rows[0].outcome='changed';assert.equal(j.list()[0].outcome,'denied');
+});
+test('registry journals live example success, validation failure and denied attempts without payloads',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'styx-history-'));
+ const r=createRegistry({file:path.join(dir,'providers.json')});
+ t.after(()=>{r.close();fs.rmSync(dir,{recursive:true,force:true});});
+ await assert.rejects(r.act('invoke',{id:'desktop-commander',name:'secret-marker',arguments:{token:'secret-marker'}}));
+ assert.equal(r.history()[0].decision,'denied');
+ assert.equal(r.history()[0].tool,'other');
+ assert.ok(!JSON.stringify(r.history()).includes('secret-marker'));
+ if(!process.env.STYX_PYTHON_EXAMPLE)return;
+ await r.act('add',{id:'python-example',name:'Python Example',transport:'stdio',enabled:true,approvedTools:['add','system_status']});
+ await r.act('connect',{id:'python-example'});
+ await r.act('invoke',{id:'python-example',name:'add',arguments:{a:19,b:23}});
+ assert.equal(r.history()[0].outcome,'success');
+ await assert.rejects(r.act('invoke',{id:'python-example',name:'add',arguments:{a:'secret-marker',b:23}}));
+ assert.equal(r.history()[0].outcome,'failed');
+ assert.ok(!JSON.stringify(r.history()).includes('secret-marker'));
+ assert.deepEqual(Object.keys(r.history()[0]).sort(),['decision','durationMs','finishedAt','id','outcome','provider','startedAt','tool'].sort());
+});

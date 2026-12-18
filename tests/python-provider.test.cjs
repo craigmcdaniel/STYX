@@ -1,0 +1,24 @@
+﻿'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {createRegistry}=require('../bridge/provider-registry.cjs');
+test('independent Python FastMCP provider discovery, policy and invocation',{skip:!process.env.STYX_PYTHON_EXAMPLE},async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'styx-python-'));
+ const r=createRegistry({file:path.join(dir,'registry.json')});
+ t.after(()=>{r.close();fs.rmSync(dir,{recursive:true,force:true});});
+ const p={id:'python-example',name:'Python Example',transport:'stdio',enabled:true,approvedTools:['add','system_status']};
+ await r.act('add',p);
+ await r.act('connect',{id:p.id});
+ const entry=r.list().find(x=>x.id===p.id);
+ assert.equal(entry.status,'Connected');
+ assert.deepEqual(entry.discoveredTools.map(t=>t.name).sort(),['add','system_status']);
+ const result=await r.act('invoke',{id:p.id,name:'add',arguments:{a:19,b:23}});
+ assert.equal(result.result.isError||false,false);
+ assert.equal(result.result.structuredContent?.result??Number(result.result.content[0].text),42);
+ await assert.rejects(r.act('invoke',{id:p.id,name:'add',arguments:{a:19}}),/Missing argument/);
+ await assert.rejects(r.act('invoke',{id:p.id,name:'add',arguments:{a:'19',b:23}}),/Invalid argument/);
+ await r.act('update',{...p,approvedTools:[]});
+ await r.act('connect',{id:p.id});
+ await assert.rejects(r.act('invoke',{id:p.id,name:'add',arguments:{a:1,b:2}}),/not approved/);
+ await r.act('disconnect',{id:p.id});
+ assert.equal(r.list().find(x=>x.id===p.id).status,'Disconnected');
+});

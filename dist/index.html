@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d11">
+
+
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src blob: http://127.0.0.1:8787; worker-src blob:; form-action 'none'; script-src 'self' file: 'wasm-unsafe-eval'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:">
+  <title>STYX · MCP Workbench</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./relay.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./observations.js"></script>
+  <script defer src="./snapshot.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./icons.js"></script>
+  <script defer src="./uuid.js"></script>
+  <script defer src="./database.js"></script>
+  <script defer src="./groups.js"></script>
+  <script defer src="./explorer.js"></script>
+  <script defer src="./resources.js"></script>
+  <script defer src="./providers/catalog.js"></script>
+  <script defer src="./providers/controls.js"></script>
+  <script defer src="./provider-panel.js"></script>
+  <script defer src="./workflow-engine.js"></script>
+  <script defer src="./console.js"></script>
+  <script defer src="./workflows.js"></script>
+  <script defer src="./windows.js"></script>
+  <script defer src="./sources.js"></script>
+  <script defer src="./monitor.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="headerwrap">
+      <div class="identity"><img src="./mark.svg" alt="" width="36" height="36"><h1>STYX</h1><span class="separator"></span><span class="product">MCP Workspace 1.5.5-preview.1</span></div>
+      <nav><button id="ops" aria-pressed="true"><i data-icon="grid"></i>Workspace</button><button id="providersNav" aria-pressed="false"><i data-icon="layers"></i>Providers</button><button id="monitorNav" aria-pressed="false"><i data-icon="monitor"></i>Monitor</button><button id="explore" aria-pressed="false"><i data-icon="chart"></i>Explorer</button><button id="workflowsNav" aria-pressed="false">Workflows</button><button id="sourcesNav" aria-pressed="false"><i data-icon="radio"></i>Sources</button></nav>
+      <div class="utilities">
+        <button id="simulation" class="mode" aria-label="Simulation mode details"><i data-icon="flask"></i><span>Simulation<span class="mode-extra"> mode</span></span></button>
+        <span class="clock"><time id="clock"></time><span id="zone"></span></span>
+        <span class="separator"></span>
+        <button id="wallExit" class="smallbutton" hidden>Exit display</button>
+        <button class="tool" id="fullscreen" aria-label="Enter full screen" title="Full screen"><i data-icon="fullscreen"></i></button>
+        <button class="tool" id="settings" aria-label="Display settings" title="Display settings"><i data-icon="settings"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="providerView" hidden><div class="providerBar"><h2>Provider workspace</h2><span id="providerMode"></span><a class="button primary" href="./providers/index.html" target="_blank" rel="noopener" id="localRegistry" hidden>Open local registry</a><button class="smallbutton" id="providerDownload">Deploy package</button></div><div id="providerHost"></div></main>
+  <main id="monitor" hidden>
+    <div class="monTop"><div><div class="overline">DEMO-A <span>/</span> RESOURCES</div><h2 id="monTitle">Resource monitor</h2></div>
+    <div class="srcactions"><button id="freezeView" class="button" hidden>Freeze</button><button class="button" id="openMetrics" hidden>Explore minute</button><button class="button primary" id="monitorAction">Pair reader</button></div></div>
+    <div id="monStatus" role="status"></div>
+    <section id="monitorCards" aria-label="DEMO-A resource readings"></section>
+    <section id="setupReader" class="card">
+    <div><div class="heading"><i data-icon="radio"></i><h2>Connect to DEMO-B</h2></div>
+    <p>Run the reader on DEMO-A with Node.js 22 or later. It reads Prometheus through a local connection and keeps your data in this tab.</p>
+    <div class="srcactions"><button class="button primary" id="getReader">Download reader</button><button class="button" id="openPair">Pair reader</button></div>
+    </div>
+    <div><div class="heading"><i data-icon="history"></i><h2>Review a saved window</h2></div>
+    <p>Open a Relay JSON snapshot or try the offline demo. Historical readings stay fixed until you select another window.</p>
+    <div class="srcactions"><button id="loadRecord" class="button">Import JSON</button><button id="tryDemo" class="button">Open demo</button></div>
+    </div></section>
+    <section class="card watchPanel" id="trends" hidden><div class="panelbar"><div class="heading"><i data-icon="chart"></i><h2>Resource timeline</h2></div><span id="trendPeriod"></span></div><div id="lanes"></div></section>
+    <section class="card watchPanel"><div class="panelbar"><div class="heading"><i data-icon="layers"></i><h2>Source detail</h2></div><button id="moreSources" class="text">Manage sources</button></div>
+    <div id="signalDetail"></div></section>
+    <div class="footnote" id="monNote"></div>
+  </main>
+  <main id="work">
+    <div id="dockSlot">    <section class="card dock" id="dock" aria-label="Console">
+      <div class="dockbar">
+        <div class="tabs">
+          <button id="terminalTab" data-tab="terminal" aria-pressed="true"><i data-icon="terminal"></i>Terminal</button>
+          <button id="logTab" data-tab="log" aria-pressed="false"><i data-icon="list"></i><span>Execution log</span></button>
+          <button id="webhookTab" data-tab="webhook" aria-pressed="false"><i data-icon="hook"></i>Webhook</button>
+        </div>
+        <div class="actions">
+          <button class="tool" id="copy" aria-label="Copy pane contents" title="Copy contents"><i data-icon="copy"></i></button>
+          <button class="tool" id="expand" aria-label="Expand panel" title="Expand panel"><i data-icon="expand"></i></button>
+          <button class="tool" id="collapse" aria-label="Collapse panel" title="Collapse panel"><i data-icon="down"></i></button>
+        </div>
+      </div>
+      <div id="terminal" class="pane">
+          <div id="shortcuts"><button id="palette"><i data-icon="grid"></i>Commands</button><button data-quick="get info">Get info</button><button data-quick="status">Status</button><button data-quick="logs">Logs</button><button data-quick="history">History</button><button data-quick="preview">Preview</button><span id="targetName"></span></div>
+        <div class="terminaloutput" id="termout" role="log" aria-label="Simulated terminal output"></div>
+        <form id="prompt" autocomplete="off">
+          <label for="command">styx<span class="promptchar">❯</span></label>
+          <input id="command" placeholder="Type a command or try help" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="120" aria-label="Simulated terminal command">
+          <button aria-label="Submit command" title="Submit command"><i data-icon="enter"></i></button>
+        </form>
+      </div>
+      <div id="log" class="pane" hidden>
+        <div class="logtop"><span id="logtitle"></span><div class="actions"><button class="text" id="follow" hidden>Follow latest</button><button id="download" class="tool" aria-label="Download log" title="Download simulated log"><i data-icon="download"></i></button></div></div>
+        <div id="lines" tabindex="0" aria-label="Execution log lines"></div>
+      </div>
+      <div id="webhook" class="pane" hidden>
+        <div class="hooktop">
+          <div><span class="verb">POST</span> <code>/relay/jobs</code><span class="caption">Preview only</span></div>
+          <div class="actions"><label class="select"><select id="hooktype" aria-label="Webhook action"><option value="start">Start</option><option value="stop">Stop</option><option value="info">Get info</option></select><i data-icon="down"></i></label><button class="smallbutton" id="testhook">Simulate</button></div>
+        </div>
+        <pre id="payload" tabindex="0"></pre>
+      </div>
+    </section>
+</div>
+    <div class="workspace">
+      <aside class="card jobs" aria-label="Job selector">
+        <div class="panelbar">
+          <div class="heading"><i data-icon="layers"></i><h2>Demo jobs</h2><span id="count"></span></div>
+          <div class="actions">
+            <button class="tool" id="search" aria-label="Search jobs" title="Search jobs" aria-expanded="false"><i data-icon="search"></i></button>
+            <button class="tool" id="filter" aria-label="Filter jobs" title="Filter jobs" aria-expanded="false"><i data-icon="filter"></i></button>
+          </div>
+        </div>
+        <div id="jobtools" hidden>
+          <input type="search" id="query" placeholder="Find a job or host" aria-label="Find a job or host" autocomplete="off" hidden>
+          <div id="filters" hidden></div>
+        </div>
+        <div id="joblist"></div>
+      </aside>
+      <div class="detail">
+        <section class="card workflow" aria-labelledby="jobname">
+          <div class="jobtop">
+            <div class="jobintro">
+              <div class="jobtitle"><h2 id="jobname"></h2><span id="state"></span></div>
+              <div id="metadata"></div>
+            </div>
+            <div class="controls">
+              <button class="button" id="configure" aria-label="Configure job" title="Configure job"><i data-icon="filter"></i></button>
+              <button class="button primary" id="start"><i data-icon="play"></i>Start job</button>
+              <button class="button stop" id="stop"><i data-icon="square"></i>Stop</button>
+            </div>
+            <span class="readonly" hidden><i data-icon="monitor"></i>Read only</span>
+          </div>
+          <div id="pipeline" aria-label="Simulated execution steps"></div><div id="progress" hidden></div>
+        </section>
+        <section class="card history" aria-labelledby="historylabel">
+          <div class="panelbar">
+            <div class="heading"><i data-icon="history"></i><h2 id="historylabel">Execution history</h2></div>
+            <div class="actions">
+              <label class="select"><select id="status" aria-label="Filter execution history by status"><option value="All">All statuses</option><option>Success</option><option>Running</option><option>Stopped</option><option>Partial</option><option>Failed</option><option>Queued</option><option>Stopping</option></select><i data-icon="down"></i></label>
+              <div class="pages">
+                <button class="tool" id="previous" aria-label="Newer runs" title="Newer runs"><i data-icon="left"></i></button>
+                <button class="tool" id="next" aria-label="Older runs" title="Older runs"><i data-icon="right"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="tablerow labels"><span>Run ID</span><span>Status</span><span>Trigger</span><span>Started</span><span>Duration</span><span></span></div>
+          <div id="rows"></div>
+        </section>
+      </div>
+    </div>
+    <footer id="telemetry"><button id="openMonitor"><i data-icon="monitor"></i>Monitor</button><section id="metrics" aria-label="Resource readings"></section><button id="hideStrip" aria-expanded="true" aria-controls="metrics">Hide</button></footer>
+  </main>
+  <main id="workflowView" hidden></main>
+  <main id="sourcesPanel" hidden></main>
+  <main id="analysis" hidden></main>
+  <dialog id="dialog" aria-labelledby="dialogtitle">
+    <div class="panelbar"><div class="heading" id="dialogheading"></div><button id="close" aria-label="Close dialog" class="tool"><i data-icon="x"></i></button></div>
+    <div id="dialogbody"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to run this offline simulation.</noscript>
+</body>
+</html>

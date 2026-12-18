@@ -1,0 +1,6 @@
+{
+  "samples/full.json": "ebacdfef86e65ab4d721868d630066dec135787f47c7f38be0a803ed4e57e48f",
+  "samples/full.duckdb": "2c493e0c58fe00a3fa40cd44b98bbd247f1b4d28aaa04fbc3cccd432e8327518",
+  "samples/partial.json": "f816a940d8c8dac974bcdc18a10e6df16394094377b4b31c9aa29a4064bd67bb",
+  "samples/partial.duckdb": "f2153a0dbc954658d6aba58522a7545ffab6869e460effe1d2a647bc7a086eea"
+}

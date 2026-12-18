@@ -1,0 +1,4 @@
+digraph G {
+rankdir=TB; graph [bgcolor="#ffffff",pad=.25, fontname="DejaVu Sans"]; node [shape=box,style="rounded,filled",fillcolor="#e9f5f0",color="#287356",fontname="DejaVu Sans"]; edge [color="#42685a",fontname="DejaVu Sans",fontsize=10];
+ui [label="STYX Providers / Advanced\nBrowser"]; api [label="Authenticated local API\nHost, origin, bearer checks"]; plan [label="Planner\nValidate and pin revision"]; run [label="Coordinator\nRun state and event buffer"]; gate [label="Invocation gateway\nRecheck policy and schema"]; reg [label="Existing registry\nFinal authorization"]; py [label="Approved Python MCP"]; journal [label="Existing journal\nMetadata only"]; ui -> api; api -> plan; api -> run; plan -> run; run -> gate; gate -> reg; reg -> py; reg -> journal; run -> journal [style=dashed,label="receipt correlation"];
+}

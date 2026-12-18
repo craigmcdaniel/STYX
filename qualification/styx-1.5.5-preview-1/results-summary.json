@@ -1,0 +1,142 @@
+{
+  "format": "styx-preview-qualification-summary-v1",
+  "product": "STYX 1.5.5 Preview 1",
+  "recommendation": "conditionally_ready_for_independent_review",
+  "qualificationSource": "cb272bf97d65359dc62c4d8eded93ae26c44a2fa",
+  "authoritativeDevelopmentCheckpoint": "0dfd92c772469029b5dcb8cdbc9ddc2c37a58a1f",
+  "durationSeconds": {
+    "completeHarness": 177.91,
+    "baselineSuite": 34.035,
+    "portable": 53.311,
+    "browser": 73.133,
+    "docker": 8.984
+  },
+  "checks": [
+    {
+      "category": "regression",
+      "status": "pass",
+      "tests": 345,
+      "passed": 345,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "category": "portable_extracted_regression",
+      "status": "pass",
+      "tests": 345,
+      "passed": 345,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "category": "provider_security_negatives",
+      "status": "pass",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "category": "browser",
+      "status": "pass",
+      "cases": 16,
+      "passed": 16,
+      "failed": 0,
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          800,
+          1280
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "modes": [
+        "offline_html",
+        "static",
+        "public_simulation",
+        "non_localhost_http_uuid_fallback"
+      ],
+      "physicalDeviceTested": false
+    },
+    {
+      "category": "privacy",
+      "status": "pass",
+      "filesScanned": 196,
+      "findings": 0
+    },
+    {
+      "category": "dependency_audit",
+      "status": "pass",
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "ajv": "8.20.0"
+    },
+    {
+      "category": "docker",
+      "status": "pass",
+      "composeValid": true,
+      "startup": true,
+      "restart": true,
+      "health": true,
+      "shutdown": true,
+      "cleanupVerified": true,
+      "archiveSha256": "855f59f55f27a314e5737ce2c15e9d06ece99e85c93e1e8935702f216b4df8f0"
+    },
+    {
+      "category": "read_only_infrastructure_probe",
+      "status": "pass",
+      "containerHealthy": true,
+      "daguVersion": "2.28.1",
+      "daguJobSubmitted": false,
+      "containerRestarted": false,
+      "styxEndToEndIntegration": false
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "STYX-Workbench-1.5.5-preview.1.zip",
+      "bytes": 9664192,
+      "sha256": "9035cb3daa526cc7f9ab752df16b34d7029ba43270479dbd683f511208271eb1"
+    },
+    {
+      "name": "STYX-Workbench-1.5.5-preview.1.html",
+      "bytes": 14419262,
+      "sha256": "d5d35d27c55372ec625327bb3523677e215e83f44f0fe79c01edb8e8ce1b2162"
+    },
+    {
+      "name": "STYX-Workbench-1.5.5-preview.1-docker.tar",
+      "bytes": 37337088,
+      "sha256": "855f59f55f27a314e5737ce2c15e9d06ece99e85c93e1e8935702f216b4df8f0"
+    }
+  ],
+  "limitations": [
+    "No STYX-to-Dagu execution route; no live operation was submitted.",
+    "The existing hosted STYX Site was not replaced or browser-retested against this artifact.",
+    "No physical tablet testing was performed.",
+    "The separate sanitized walkthrough derivative was not browser-tested."
+  ],
+  "postReportPrivacyScan": {
+    "filesScanned": 198,
+    "findings": 0
+  }
+}

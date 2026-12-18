@@ -1,0 +1,28 @@
+node_modules/
+*.duckdb
+*.duckdb.wal
+.env
+.DS_Store
+
+.env.*
+!.env.example
+*.duckdb
+*.duckdb.wal
+*.pcap
+*.pcapng
+*.log
+data/
+captures/
+release/
+node_modules/
+
+# Operational reservation stores and key material
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.styx-key
+
+# Python qualification caches are machine-specific.
+__pycache__/
+*.pyc

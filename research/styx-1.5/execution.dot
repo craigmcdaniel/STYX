@@ -1,0 +1,13 @@
+digraph G { graph [rankdir=TB,pad=.25,bgcolor="#101b19"]; node [shape=box,style="rounded,filled",fillcolor="#18342a",color="#52e396",fontcolor="#e9f5f0",fontname="DejaVu Sans",width=4,margin=".18,.12"]; edge [style=invis];
+n0 [label="Advanced / Run",fillcolor="#126249"];
+n1 [label="Python check   •   Revision 1   •   SIMULATION",fillcolor="#18342a"];
+n2 [label="1   system_status     Succeeded",fillcolor="#18342a"];
+n3 [label="2   add     Running",fillcolor="#18342a"];
+n4 [label="Cancel run",fillcolor="#18342a"];
+n5 [label="Events: 3 of 6",fillcolor="#18342a"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n4 -> n5;
+}

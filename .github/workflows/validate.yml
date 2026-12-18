@@ -1,0 +1,35 @@
+name: Relay validation
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      RELAY_TEST_DB: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/*.test.cjs
+      - run: python tools/package.py
+      - run: git diff --exit-code -- dist/provider-panel.js
+      - name: Check both pinned samples
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('release/STYX-Workbench-1.4.5-rc.2.zip') as z:
+              assert z.testzip() is None
+              for name in ('full', 'partial'):
+                  assert z.getinfo(f'samples/{name}.duckdb').file_size > 0
+          PY

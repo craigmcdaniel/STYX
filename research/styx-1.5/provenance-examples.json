@@ -1,0 +1,1024 @@
+{
+  "description": "Synthetic simulation only. Receipts describe gateway observations, not live journal entries.",
+  "examples": [
+    {
+      "name": "success",
+      "plan": {
+        "kind": "plan",
+        "schemaVersion": 1,
+        "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+        "workflowId": "status-sum",
+        "workflowName": "Status and sum",
+        "revision": 1,
+        "definitionDigest": "102ce2d5d4ceab00bd51e8165993619832293204e3cc2fe69adebe18d7bb3641",
+        "mode": "simulation",
+        "steps": [
+          {
+            "assertEquals": "Online",
+            "bindings": [],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "id": "status",
+            "kind": "step",
+            "outputType": "string",
+            "schemaVersion": 1
+          },
+          {
+            "assertEquals": 42,
+            "bindings": [
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "a",
+                "value": 19
+              },
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "b",
+                "value": 23
+              }
+            ],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81",
+              "schemaVersion": 1,
+              "toolName": "add"
+            },
+            "condition": {
+              "equals": "Online",
+              "kind": "condition",
+              "pointer": "",
+              "schemaVersion": 1,
+              "stepId": "status"
+            },
+            "id": "sum",
+            "kind": "step",
+            "outputType": "integer",
+            "schemaVersion": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "run": {
+          "kind": "run",
+          "schemaVersion": 1,
+          "runId": "00000000-0000-5000-8000-000000000001",
+          "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+          "status": "succeeded",
+          "cancelRequested": false,
+          "provenanceVersion": 1,
+          "startedAt": "2026-12-17T19:00:00.000Z",
+          "finishedAt": "2026-12-17T19:00:00.010Z"
+        },
+        "attempts": [
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "stepId": "status",
+            "ordinal": 1,
+            "status": "succeeded",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "receiptId": "00000000-0000-5000-8000-000000000006",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          },
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "stepId": "sum",
+            "ordinal": 1,
+            "status": "succeeded",
+            "startedAt": "2026-12-17T19:00:00.005Z",
+            "receiptId": "00000000-0000-5000-8000-000000000011",
+            "finishedAt": "2026-12-17T19:00:00.010Z"
+          }
+        ],
+        "authorizations": [
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "decision": "allowed",
+            "reason": "approved",
+            "policyVersion": "synthetic-v1"
+          },
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "decision": "allowed",
+            "reason": "approved",
+            "policyVersion": "synthetic-v1"
+          }
+        ],
+        "results": [
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "status": "succeeded",
+            "code": "ok"
+          },
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "status": "succeeded",
+            "code": "ok"
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "receipt",
+            "schemaVersion": 1,
+            "receiptId": "00000000-0000-5000-8000-000000000006",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "source": "simulation",
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "outcome": "success",
+            "evidence": "observed",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "finishedAt": "2026-12-17T19:00:00.005Z",
+            "durationMs": 5
+          },
+          {
+            "kind": "receipt",
+            "schemaVersion": 1,
+            "receiptId": "00000000-0000-5000-8000-000000000011",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "source": "simulation",
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81",
+              "schemaVersion": 1,
+              "toolName": "add"
+            },
+            "outcome": "success",
+            "evidence": "observed",
+            "startedAt": "2026-12-17T19:00:00.005Z",
+            "finishedAt": "2026-12-17T19:00:00.010Z",
+            "durationMs": 5
+          }
+        ],
+        "events": [
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000002",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "run_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "sequence": 1
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000004",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "stepId": "status",
+            "sequence": 2
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000005",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "allowed",
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "stepId": "status",
+            "sequence": 3
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000007",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "succeeded",
+            "attemptId": "00000000-0000-5000-8000-000000000003",
+            "stepId": "status",
+            "receiptId": "00000000-0000-5000-8000-000000000006",
+            "durationMs": 5,
+            "sequence": 4
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000009",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "stepId": "sum",
+            "sequence": 5
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000010",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "allowed",
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "stepId": "sum",
+            "sequence": 6
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000012",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.010Z",
+            "status": "succeeded",
+            "attemptId": "00000000-0000-5000-8000-000000000008",
+            "stepId": "sum",
+            "receiptId": "00000000-0000-5000-8000-000000000011",
+            "durationMs": 5,
+            "sequence": 7
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000000013",
+            "runId": "00000000-0000-5000-8000-000000000001",
+            "type": "run_finished",
+            "at": "2026-12-17T19:00:00.010Z",
+            "status": "succeeded",
+            "durationMs": 10,
+            "sequence": 8
+          }
+        ],
+        "eventWindow": {
+          "firstAvailableSequence": 1,
+          "latestSequence": 8,
+          "gap": null
+        }
+      }
+    },
+    {
+      "name": "denied",
+      "plan": {
+        "kind": "plan",
+        "schemaVersion": 1,
+        "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+        "workflowId": "status-sum",
+        "workflowName": "Status and sum",
+        "revision": 1,
+        "definitionDigest": "102ce2d5d4ceab00bd51e8165993619832293204e3cc2fe69adebe18d7bb3641",
+        "mode": "simulation",
+        "steps": [
+          {
+            "assertEquals": "Online",
+            "bindings": [],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "id": "status",
+            "kind": "step",
+            "outputType": "string",
+            "schemaVersion": 1
+          },
+          {
+            "assertEquals": 42,
+            "bindings": [
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "a",
+                "value": 19
+              },
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "b",
+                "value": 23
+              }
+            ],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81",
+              "schemaVersion": 1,
+              "toolName": "add"
+            },
+            "condition": {
+              "equals": "Online",
+              "kind": "condition",
+              "pointer": "",
+              "schemaVersion": 1,
+              "stepId": "status"
+            },
+            "id": "sum",
+            "kind": "step",
+            "outputType": "integer",
+            "schemaVersion": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "run": {
+          "kind": "run",
+          "schemaVersion": 1,
+          "runId": "00000000-0000-5000-8000-000000001001",
+          "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+          "status": "denied",
+          "cancelRequested": false,
+          "provenanceVersion": 1,
+          "startedAt": "2026-12-17T19:00:00.000Z",
+          "finishedAt": "2026-12-17T19:00:00.005Z"
+        },
+        "attempts": [
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "stepId": "status",
+            "ordinal": 1,
+            "status": "succeeded",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "receiptId": "00000000-0000-5000-8000-000000001006",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          },
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "stepId": "sum",
+            "ordinal": 1,
+            "status": "denied",
+            "startedAt": "2026-12-17T19:00:00.005Z",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          }
+        ],
+        "authorizations": [
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "decision": "allowed",
+            "reason": "approved",
+            "policyVersion": "synthetic-v1"
+          },
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "decision": "denied",
+            "reason": "unapproved",
+            "policyVersion": "synthetic-v1"
+          }
+        ],
+        "results": [
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "status": "succeeded",
+            "code": "ok"
+          },
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "status": "denied",
+            "code": "authorization_denied"
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "receipt",
+            "schemaVersion": 1,
+            "receiptId": "00000000-0000-5000-8000-000000001006",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "source": "simulation",
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "outcome": "success",
+            "evidence": "observed",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "finishedAt": "2026-12-17T19:00:00.005Z",
+            "durationMs": 5
+          }
+        ],
+        "events": [
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001002",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "run_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "sequence": 1
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001004",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "stepId": "status",
+            "sequence": 2
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001005",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "allowed",
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "stepId": "status",
+            "sequence": 3
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001007",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "succeeded",
+            "attemptId": "00000000-0000-5000-8000-000000001003",
+            "stepId": "status",
+            "receiptId": "00000000-0000-5000-8000-000000001006",
+            "durationMs": 5,
+            "sequence": 4
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001009",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "stepId": "sum",
+            "sequence": 5
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001010",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "denied",
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "stepId": "sum",
+            "sequence": 6
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001011",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "denied",
+            "attemptId": "00000000-0000-5000-8000-000000001008",
+            "stepId": "sum",
+            "sequence": 7
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000001012",
+            "runId": "00000000-0000-5000-8000-000000001001",
+            "type": "run_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "denied",
+            "durationMs": 5,
+            "sequence": 8
+          }
+        ],
+        "eventWindow": {
+          "firstAvailableSequence": 1,
+          "latestSequence": 8,
+          "gap": null
+        }
+      }
+    },
+    {
+      "name": "invalid_result",
+      "plan": {
+        "kind": "plan",
+        "schemaVersion": 1,
+        "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+        "workflowId": "status-sum",
+        "workflowName": "Status and sum",
+        "revision": 1,
+        "definitionDigest": "102ce2d5d4ceab00bd51e8165993619832293204e3cc2fe69adebe18d7bb3641",
+        "mode": "simulation",
+        "steps": [
+          {
+            "assertEquals": "Online",
+            "bindings": [],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "id": "status",
+            "kind": "step",
+            "outputType": "string",
+            "schemaVersion": 1
+          },
+          {
+            "assertEquals": 42,
+            "bindings": [
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "a",
+                "value": 19
+              },
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "b",
+                "value": 23
+              }
+            ],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81",
+              "schemaVersion": 1,
+              "toolName": "add"
+            },
+            "condition": {
+              "equals": "Online",
+              "kind": "condition",
+              "pointer": "",
+              "schemaVersion": 1,
+              "stepId": "status"
+            },
+            "id": "sum",
+            "kind": "step",
+            "outputType": "integer",
+            "schemaVersion": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "run": {
+          "kind": "run",
+          "schemaVersion": 1,
+          "runId": "00000000-0000-5000-8000-000000002001",
+          "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+          "status": "failed",
+          "cancelRequested": false,
+          "provenanceVersion": 1,
+          "startedAt": "2026-12-17T19:00:00.000Z",
+          "finishedAt": "2026-12-17T19:00:00.005Z"
+        },
+        "attempts": [
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "stepId": "status",
+            "ordinal": 1,
+            "status": "failed",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "receiptId": "00000000-0000-5000-8000-000000002006",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          },
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000002008",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "stepId": "sum",
+            "ordinal": 1,
+            "status": "skipped",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          }
+        ],
+        "authorizations": [
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "decision": "allowed",
+            "reason": "approved",
+            "policyVersion": "synthetic-v1"
+          }
+        ],
+        "results": [
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "status": "failed",
+            "code": "invalid_result"
+          },
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000002008",
+            "status": "skipped",
+            "code": "upstream_failed"
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "receipt",
+            "schemaVersion": 1,
+            "receiptId": "00000000-0000-5000-8000-000000002006",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "source": "simulation",
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "outcome": "success",
+            "evidence": "observed",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "finishedAt": "2026-12-17T19:00:00.005Z",
+            "durationMs": 5
+          }
+        ],
+        "events": [
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002002",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "run_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "sequence": 1
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002004",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "stepId": "status",
+            "sequence": 2
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002005",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "allowed",
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "stepId": "status",
+            "sequence": 3
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002007",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "failed",
+            "attemptId": "00000000-0000-5000-8000-000000002003",
+            "stepId": "status",
+            "receiptId": "00000000-0000-5000-8000-000000002006",
+            "durationMs": 5,
+            "sequence": 4
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002009",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "skipped",
+            "attemptId": "00000000-0000-5000-8000-000000002008",
+            "stepId": "sum",
+            "sequence": 5
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000002010",
+            "runId": "00000000-0000-5000-8000-000000002001",
+            "type": "run_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "failed",
+            "durationMs": 5,
+            "sequence": 6
+          }
+        ],
+        "eventWindow": {
+          "firstAvailableSequence": 1,
+          "latestSequence": 6,
+          "gap": null
+        }
+      }
+    },
+    {
+      "name": "cancelled",
+      "plan": {
+        "kind": "plan",
+        "schemaVersion": 1,
+        "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+        "workflowId": "status-sum",
+        "workflowName": "Status and sum",
+        "revision": 1,
+        "definitionDigest": "102ce2d5d4ceab00bd51e8165993619832293204e3cc2fe69adebe18d7bb3641",
+        "mode": "simulation",
+        "steps": [
+          {
+            "assertEquals": "Online",
+            "bindings": [],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "id": "status",
+            "kind": "step",
+            "outputType": "string",
+            "schemaVersion": 1
+          },
+          {
+            "assertEquals": 42,
+            "bindings": [
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "a",
+                "value": 19
+              },
+              {
+                "kind": "binding",
+                "schemaVersion": 1,
+                "source": "literal",
+                "target": "b",
+                "value": 23
+              }
+            ],
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "0003b23f6897cad89bacef9fdd831e97b6cb8d4e2c5d5a3349656978be740d81",
+              "schemaVersion": 1,
+              "toolName": "add"
+            },
+            "condition": {
+              "equals": "Online",
+              "kind": "condition",
+              "pointer": "",
+              "schemaVersion": 1,
+              "stepId": "status"
+            },
+            "id": "sum",
+            "kind": "step",
+            "outputType": "integer",
+            "schemaVersion": 1
+          }
+        ]
+      },
+      "snapshot": {
+        "run": {
+          "kind": "run",
+          "schemaVersion": 1,
+          "runId": "00000000-0000-5000-8000-000000003001",
+          "planId": "cd9d3e16-5cac-5a0f-b4ac-d9bbe1a6d463",
+          "status": "cancelled",
+          "cancelRequested": true,
+          "provenanceVersion": 1,
+          "startedAt": "2026-12-17T19:00:00.000Z",
+          "finishedAt": "2026-12-17T19:00:00.005Z"
+        },
+        "attempts": [
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "stepId": "status",
+            "ordinal": 1,
+            "status": "succeeded",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "receiptId": "00000000-0000-5000-8000-000000003006",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          },
+          {
+            "kind": "attempt",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000003009",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "stepId": "sum",
+            "ordinal": 1,
+            "status": "skipped",
+            "finishedAt": "2026-12-17T19:00:00.005Z"
+          }
+        ],
+        "authorizations": [
+          {
+            "kind": "authorization",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "decision": "allowed",
+            "reason": "approved",
+            "policyVersion": "synthetic-v1"
+          }
+        ],
+        "results": [
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "status": "succeeded",
+            "code": "ok"
+          },
+          {
+            "kind": "result",
+            "schemaVersion": 1,
+            "attemptId": "00000000-0000-5000-8000-000000003009",
+            "status": "skipped",
+            "code": "cancel_requested"
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "receipt",
+            "schemaVersion": 1,
+            "receiptId": "00000000-0000-5000-8000-000000003006",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "source": "simulation",
+            "capability": {
+              "kind": "capability",
+              "providerId": "python-example",
+              "schemaDigest": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f",
+              "schemaVersion": 1,
+              "toolName": "system_status"
+            },
+            "outcome": "success",
+            "evidence": "observed",
+            "startedAt": "2026-12-17T19:00:00.000Z",
+            "finishedAt": "2026-12-17T19:00:00.005Z",
+            "durationMs": 5
+          }
+        ],
+        "events": [
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003002",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "run_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "sequence": 1
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003004",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "step_started",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "running",
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "stepId": "status",
+            "sequence": 2
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003005",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "authorization",
+            "at": "2026-12-17T19:00:00.000Z",
+            "status": "allowed",
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "stepId": "status",
+            "sequence": 3
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003007",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "cancel_requested",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "cancel_requested",
+            "sequence": 4
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003008",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "succeeded",
+            "attemptId": "00000000-0000-5000-8000-000000003003",
+            "stepId": "status",
+            "receiptId": "00000000-0000-5000-8000-000000003006",
+            "durationMs": 5,
+            "sequence": 5
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003010",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "step_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "skipped",
+            "attemptId": "00000000-0000-5000-8000-000000003009",
+            "stepId": "sum",
+            "sequence": 6
+          },
+          {
+            "kind": "event",
+            "schemaVersion": 1,
+            "eventId": "00000000-0000-5000-8000-000000003011",
+            "runId": "00000000-0000-5000-8000-000000003001",
+            "type": "run_finished",
+            "at": "2026-12-17T19:00:00.005Z",
+            "status": "cancelled",
+            "durationMs": 5,
+            "sequence": 7
+          }
+        ],
+        "eventWindow": {
+          "firstAvailableSequence": 1,
+          "latestSequence": 7,
+          "gap": null
+        }
+      }
+    }
+  ]
+}

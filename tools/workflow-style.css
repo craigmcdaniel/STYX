@@ -1,0 +1,14 @@
+/* Workflow workspace */
+#workflowView{display:grid;gap:16px;max-width:1200px;margin:20px auto;padding:0 16px;min-width:0}
+#workflowView[hidden]{display:none}
+.wfPanel{padding:20px;min-width:0}.wfPanel h2,.wfPanel h3{margin:0 0 12px}
+.wfField{display:inline-flex;flex-direction:column;gap:5px;margin:8px 12px 8px 0;min-width:130px;max-width:100%;color:#b8c9c5;font-size:.86rem}
+.wfField input[aria-invalid="true"]{border-color:#ff7b72;outline:2px solid #ff7b7240}.wfField input,.wfField select{background:#101719;color:#e2ece9;border:1px solid #354643;border-radius:6px;padding:8px;max-width:100%}
+.wfStep{border:1px solid #30423d;border-radius:8px;padding:12px;margin:10px 0;min-width:0}
+.wfStep summary{cursor:pointer;color:#8fe8b7;font-weight:600}.wfPanel .button{margin:5px;white-space:normal}
+.wfPanel pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}.wfMessage{color:#efc275}
+.headerwrap{height:auto;min-height:calc(var(--header) - 1px);flex-wrap:wrap;min-width:0;gap:10px}
+.headerwrap nav{min-width:0;max-width:100%;overflow-x:auto;flex:1 1 0;height:46px}
+.headerwrap .utilities{flex:none}
+@media(max-width:800px){.headerwrap nav{order:3;flex:1 1 100%}.headerwrap .utilities{margin-left:auto}}
+@media(max-width:600px){#workflowView{padding:0 8px}.wfPanel{padding:12px}.wfField{display:flex;margin-right:0;width:100%}}

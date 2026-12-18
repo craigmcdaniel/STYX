@@ -1,0 +1,5 @@
+digraph G {
+rankdir=TB; graph [pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e9f5f0",fontname="DejaVu Sans"]; edge [fontname="DejaVu Sans",fontsize=10,color="#287356"];
+a [label="Operator → local API\nStart pinned plan"]; b [label="Coordinator\nCreate run and status attempt"]; c [label="Gateway → registry\nRecheck authorization; invoke system_status"]; d [label="Coordinator\nValidate Online; link journal ID"]; e [label="Gateway → registry\nAuthorize add independently; invoke 19, 23"]; f [label="Coordinator\nValidate 42; link journal ID"]; h [label="API → operator\nFinal outcome and ordered events"]; a -> b -> c -> d -> e -> f -> h;
+x [label="Stop / skip remaining\nDenied, failed or cancelled",fillcolor="#fff0df"]; c -> x [label="failure"]; d -> x [label="invalid"]; e -> x [label="failure"]; x -> h;
+}

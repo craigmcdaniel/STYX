@@ -1,0 +1,24 @@
+{
+  "metrics": [
+    ["appliance-1", "appliance_power_watts", "Appliance power", "W", "appliance"],
+    ["meter-1", "outlet_power_watts", "Metered power", "W", "appliance"],
+    ["appliance-2", "device_power_watts", "Device power", "W", "appliance"],
+    ["sensor-1", "ambient_temperature_celsius", "Ambient temperature", "°C", "sensor"],
+    ["sensor-1", "relative_humidity_percent", "Relative humidity", "%", "sensor"],
+    ["weather", "outdoor_temperature_celsius", "Outdoor temperature", "°C", "sensor"],
+    ["demo-a", "service_latency_average_ms", "Service latency", "ms", "telemetry"],
+    ["demo-a", "windows_net_bytes_total", "Network byte counter", "bytes", "network", "netBytes"],
+    ["demo-a-gpu", "accelerator_usage_percent", "Accelerator utilization", "%", "exporter", "gpu"],
+    ["vision-service", "detection_rate_fps", "Detection rate", "fps", "camera"],
+    ["demo-b", "node_memory_MemAvailable_bytes", "Available memory", "bytes", "telemetry"],
+    ["demo-a", "windows_cpu_time_total", "CPU time", "s", "telemetry", "idle"],
+    ["demo-a", "windows_memory_physical_total_bytes", "Physical memory", "bytes", "telemetry", "total"],
+    ["demo-a", "windows_memory_available_bytes", "Available memory", "bytes", "telemetry", "available"]
+  ],
+  "streams": [
+    ["job-events", "Job events", "workflow", 1000],
+    ["system-log", "System logs", "log", 2500],
+    ["message-stream", "Message events", "automation", 4000],
+    ["event-bus", "Service events", "automation", 1500]
+  ]
+}

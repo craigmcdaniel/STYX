@@ -1,0 +1,2 @@
+pypdf==7.4.1
+playwright==1.55.0

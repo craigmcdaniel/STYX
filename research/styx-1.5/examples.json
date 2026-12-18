@@ -1,0 +1,257 @@
+[
+  {
+    "kind": "workflow",
+    "schemaVersion": 1,
+    "id": "python-check",
+    "revision": 1,
+    "name": "Python check",
+    "steps": [
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "status",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "system_status",
+          "schemaDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "bindings": [],
+        "outputType": "string",
+        "assertEquals": "Online"
+      },
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "sum",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "add",
+          "schemaDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "bindings": [
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "a",
+            "source": "literal",
+            "value": 19
+          },
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "b",
+            "source": "literal",
+            "value": 23
+          }
+        ],
+        "outputType": "integer",
+        "condition": {
+          "kind": "condition",
+          "schemaVersion": 1,
+          "stepId": "status",
+          "pointer": "",
+          "equals": "Online"
+        },
+        "assertEquals": 42
+      }
+    ]
+  },
+  {
+    "kind": "plan",
+    "schemaVersion": 1,
+    "planId": "f64b8073-ea12-5d88-98b0-6fd2310bca95",
+    "workflowId": "python-check",
+    "revision": 1,
+    "definitionDigest": "471c7e8a28fcbc0c0bdb3fda9c7d22901514a9b473fba790418c1522cf52d547",
+    "mode": "simulation",
+    "steps": [
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "status",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "system_status",
+          "schemaDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "bindings": [],
+        "outputType": "string",
+        "assertEquals": "Online"
+      },
+      {
+        "kind": "step",
+        "schemaVersion": 1,
+        "id": "sum",
+        "capability": {
+          "kind": "capability",
+          "schemaVersion": 1,
+          "providerId": "python-example",
+          "toolName": "add",
+          "schemaDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "bindings": [
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "a",
+            "source": "literal",
+            "value": 19
+          },
+          {
+            "kind": "binding",
+            "schemaVersion": 1,
+            "target": "b",
+            "source": "literal",
+            "value": 23
+          }
+        ],
+        "outputType": "integer",
+        "condition": {
+          "kind": "condition",
+          "schemaVersion": 1,
+          "stepId": "status",
+          "pointer": "",
+          "equals": "Online"
+        },
+        "assertEquals": 42
+      }
+    ],
+    "workflowName": "Python check"
+  },
+  {
+    "kind": "run",
+    "schemaVersion": 1,
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "planId": "f64b8073-ea12-5d88-98b0-6fd2310bca95",
+    "status": "succeeded",
+    "cancelRequested": false,
+    "startedAt": "2026-12-17T19:00:00Z",
+    "finishedAt": "2026-12-17T19:00:00Z"
+  },
+  {
+    "kind": "authorization",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000003",
+    "decision": "allowed",
+    "reason": "approved",
+    "policyVersion": "python-v1"
+  },
+  {
+    "kind": "binding",
+    "schemaVersion": 1,
+    "target": "a",
+    "source": "literal",
+    "value": 19
+  },
+  {
+    "kind": "binding",
+    "schemaVersion": 1,
+    "target": "value",
+    "source": "stepResult",
+    "stepId": "status",
+    "pointer": ""
+  },
+  {
+    "kind": "attempt",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000016",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "stepId": "sum",
+    "ordinal": 1,
+    "status": "succeeded",
+    "journalId": "00000000-0000-4000-8000-000000000116",
+    "startedAt": "2026-12-17T19:00:00Z",
+    "finishedAt": "2026-12-17T19:00:00Z"
+  },
+  {
+    "kind": "result",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000016",
+    "status": "succeeded",
+    "code": "ok",
+    "value": 42
+  },
+  {
+    "kind": "attempt",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000018",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "stepId": "sum",
+    "ordinal": 1,
+    "status": "denied"
+  },
+  {
+    "kind": "result",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000018",
+    "status": "denied",
+    "code": "authorization_denied"
+  },
+  {
+    "kind": "attempt",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000020",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "stepId": "sum",
+    "ordinal": 1,
+    "status": "failed"
+  },
+  {
+    "kind": "result",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000020",
+    "status": "failed",
+    "code": "invalid_result"
+  },
+  {
+    "kind": "attempt",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000022",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "stepId": "sum",
+    "ordinal": 1,
+    "status": "cancelled"
+  },
+  {
+    "kind": "result",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000022",
+    "status": "cancelled",
+    "code": "cancel_requested"
+  },
+  {
+    "kind": "attempt",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000024",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "stepId": "sum",
+    "ordinal": 1,
+    "status": "skipped"
+  },
+  {
+    "kind": "result",
+    "schemaVersion": 1,
+    "attemptId": "00000000-0000-4000-8000-000000000024",
+    "status": "skipped",
+    "code": "condition_false"
+  },
+  {
+    "kind": "event",
+    "schemaVersion": 1,
+    "eventId": "00000000-0000-4000-8000-000000000200",
+    "runId": "00000000-0000-4000-8000-000000000002",
+    "sequence": 1,
+    "type": "step_finished",
+    "attemptId": "00000000-0000-4000-8000-000000000016",
+    "stepId": "sum",
+    "journalId": "00000000-0000-4000-8000-000000000116",
+    "at": "2026-12-17T19:00:00Z",
+    "status": "succeeded"
+  }
+]

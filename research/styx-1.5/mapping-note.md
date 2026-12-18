@@ -1,0 +1,5 @@
+# Structured result projection
+
+The v1 step outputType describes the scalar selected by outputPointer, which defaults to the empty pointer. The synthetic gateway normalizes its returned value to bounded plain JSON. Structured object and array results require an explicit nonempty outputPointer selecting the scalar checked against outputType. Scalar results use the empty pointer. Bindings and conditions may resolve JSON Pointers into the normalized result during the run, including escaped object tokens and canonical array indices. Discard the complete value at finalization.
+
+For example, a synthetic result {"metrics":{"count":42}} with outputPointer /metrics/count and outputType integer validates as 42. A later binding may select /metrics/count from that prior step, then validate the resulting integer against its target capability schema. Canonical JSON Pointer escaping is required for tokens containing slash or tilde. Reject missing or null paths, oversized values, unsafe property names and type mismatches. The current milestone runs through an injected synthetic gateway only. The initial Python example uses scalar outputs and the empty pointer.
