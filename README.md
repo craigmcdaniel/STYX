@@ -6,7 +6,11 @@ STYX is an independent operational workbench for capability discovery, workflow 
 
 ## Release status
 
-STYX 1.5.5 Preview 1 is undergoing public distribution qualification. Source and downloadable release artifacts will be added after independent review. No release is available here yet.
+STYX 1.5.5 Preview 1 is undergoing public distribution qualification. Source and downloadable release artifacts will be added after independent review. No downloadable release is available here yet.
+
+## Interactive workbench
+
+[Launch STYX 1.5.5 Preview 1](https://styx-155-preview-1.black-goose-8168.chatgpt.site/) — publicly accessible, simulation-only workbench. Unrestricted live execution is not enabled.
 
 ## Interactive learning companion
 
